@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Cooking Mama: Math Kitchen</title>
+<meta name="claude:search" content="Game edukasi matematika bertema memasak bergaya pixel-art retro ala Cooking Mama Nintendo DS untuk kelas XII SMA. Pemain belajar permutasi dan kombinasi, bermain kuis 5 soal, dan mengisi refleksi. Ada musik chiptune, efek suara, dan suara Mama.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--ink:#3a2218}
+*{box-sizing:border-box}html,body{margin:0}
+body{background-color:#fbcfe0;background-image:linear-gradient(90deg,rgba(255,255,255,.55) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.55) 50%,transparent 50%);background-size:48px 48px;color:var(--ink);font:500 17px/1.35 "Baloo 2","Trebuchet MS",sans-serif;min-height:100vh}
+#kit{position:fixed;inset:0;z-index:0}body.mn #kit{display:none}#kit svg{width:100%;height:100%;image-rendering:pixelated}
+#app{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:62px 12px 30px}
+#app>*{animation:in .45s steps(6)}@keyframes in{from{opacity:0;transform:translateY(26px)}}
+.px,h2,.btn,.logo,.banner,.tab{font-family:"Press Start 2P",monospace}
+.sl{font-family:Silkscreen,monospace}
+h2{font-size:13px;line-height:1.6;text-align:center;color:#fff;background:#3d93e0;border:4px solid var(--ink);box-shadow:inset 0 -4px 0 #2a6fb5,4px 4px 0 var(--ink);padding:12px 8px;margin:10px 0 14px;text-shadow:2px 2px 0 var(--ink)}
+.logo{font-size:clamp(22px,7vw,40px);line-height:1.3;text-align:center;color:#fff;background:#f2a540;border:5px solid var(--ink);box-shadow:inset 0 -6px 0 #c9781a,6px 6px 0 var(--ink);padding:14px 8px;text-shadow:3px 3px 0 #2a6fb5,-2px -2px 0 #2a6fb5,2px -2px 0 #2a6fb5,-2px 2px 0 #2a6fb5}
+.logo small{display:block;font-size:.6em;color:#ffe97a}
+.tag{text-align:center;font-weight:800;margin:10px 0 0;background:#fff8e7;border:3px solid var(--ink);padding:6px}
+.sub{text-align:center;font-weight:800}
+.banner{text-align:center;font-size:18px;color:#bfe3ff;background:#f2a540;border:5px solid var(--ink);box-shadow:inset 0 -6px 0 #c9781a,5px 5px 0 var(--ink);padding:14px;margin:6px 0 16px;text-shadow:3px 3px 0 #2a6fb5,-2px -2px 0 #2a6fb5}
+.btn{display:block;width:100%;font-size:13px;color:#fff;background:var(--c,#e8453c);border:4px solid var(--ink);padding:15px 10px;margin:12px 0;cursor:pointer;box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.4),4px 4px 0 var(--ink);text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.btn:hover,.bar:hover,.it:hover{filter:brightness(1.1);transform:translateY(-3px)}
+.btn:active,.bar:active{transform:translate(4px,4px);box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),0 0 0 var(--ink)}
+.btn:disabled{opacity:.5}
+.bar{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:84px;margin:14px 0;padding:6px 10px;cursor:pointer;background:var(--c);border:4px solid var(--ink);box-shadow:inset 0 0 0 3px #f2d27a,inset 0 -8px 0 rgba(0,0,0,.18),5px 5px 0 var(--ink);font:12px "Press Start 2P",monospace;font-size:clamp(10px,3.3vw,15px);color:#fff3c4;text-shadow:2px 2px 0 #8a4b10,-1px -1px 0 #8a4b10;line-height:1.5;text-align:center;transition:transform .1s}
+.panel,.rc{background:#fff8e7;border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px 14px;margin:12px 0}
+.rc{border-top:14px solid #e8453c}.rc h2{margin-top:0}
+.fm{font:800 20px "Baloo 2";text-align:center;background:#ffe97a;border:3px dashed var(--ink);padding:10px;margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-end;margin:10px 0}
+.tk{display:flex;align-items:flex-end;gap:8px;margin:8px 0}
+.bub{flex:1;background:#fff;border:4px solid var(--ink);padding:10px 12px;font-weight:800;position:relative;box-shadow:4px 4px 0 var(--ink)}
+.bub::before{content:"";position:absolute;left:-14px;bottom:14px;border:8px solid transparent;border-right:10px solid var(--ink)}
+.mama{position:relative;display:inline-block;flex:none;line-height:0}
+.idle svg{animation:bb 1s steps(2) infinite}.jump svg{animation:jp .5s steps(4) 3}
+@keyframes bb{50%{transform:translateY(-4px)}}@keyframes jp{50%{transform:translateY(-22px)}}
+.wv{position:absolute;left:calc(var(--z)*15px);top:calc(var(--z)*5px);transform-origin:50% 90%;animation:wv .45s steps(2) infinite alternate}
+@keyframes wv{from{transform:rotate(-15deg)}to{transform:rotate(25deg)}}
+.sp{image-rendering:pixelated;filter:drop-shadow(2px 2px 0 rgba(58,34,24,.5))}
+.fl{display:inline-block;animation:fl 1.4s steps(4) infinite}@keyframes fl{50%{transform:translateY(-10px)}}
+.tw{position:absolute;animation:tw 1s steps(2) infinite}@keyframes tw{50%{opacity:.2;transform:scale(.6)}}
+.bst{position:fixed;z-index:30;pointer-events:none;opacity:0;animation:up 1.2s ease-out forwards}
+@keyframes up{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:translateY(-130px) scale(1.5) rotate(90deg)}}
+.stage{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:14px 0 4px;min-height:220px}
+#hud{position:fixed;z-index:20;top:calc(8px + env(safe-area-inset-top,0px));right:8px;display:flex;gap:8px}
+#hud button{font:10px Silkscreen,monospace;font-weight:700;background:#fff8e7;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:9px 10px;cursor:pointer;color:var(--ink)}
+#set{position:fixed;z-index:25;top:calc(54px + env(safe-area-inset-top,0px));right:8px;width:230px;background:#fff8e7;border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:10px}
+#set button{display:block;width:100%;margin:6px 0;font:10px Silkscreen,monospace;font-weight:700;padding:9px;border:3px solid var(--ink);background:#9be37d;cursor:pointer}
+#set button.off{background:#ffb3b3}#set input{width:100%}
+.tabs{display:flex;gap:6px}.tab{flex:1;font-size:9px;padding:10px 2px;background:#fff8e7;border:3px solid var(--ink);cursor:pointer;color:var(--ink)}.tab.on{background:#ffe97a;box-shadow:inset 0 -4px 0 #e8a317}
+.nav{display:flex;gap:8px}.nav .btn{font-size:10px}
+.it{background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:8px;cursor:pointer;font:700 13px Silkscreen,monospace;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px}
+.it.on{background:#ffe97a}.slot{width:76px;height:76px;border:4px dashed var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;font:20px "Press Start 2P"}
+.msg{min-height:3em;text-align:center;font-weight:800;color:#a82a24}
+.goal{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff8e7;border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px;margin:12px 0;cursor:pointer;font:800 16px "Baloo 2";color:var(--ink)}
+.cb{flex:none;width:32px;height:32px;border:4px solid var(--ink);background:#fff;position:relative}
+.goal.on{background:#c8f2d3}.goal.on .cb::after{content:"";position:absolute;left:7px;top:0;width:8px;height:16px;border:solid #3fa35c;border-width:0 5px 5px 0;transform:rotate(45deg);animation:pp .3s steps(3)}
+@keyframes pp{from{transform:rotate(45deg) scale(0)}}
+.hdr{display:flex;align-items:center;gap:8px;font-size:11px}.pg{flex:1;height:18px;border:3px solid var(--ink);background:#fff}.pg i{display:block;height:100%;background:#e8453c}
+.ans{display:block;width:100%;text-align:left;background:#fff;border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px;margin:10px 0;font:800 17px "Baloo 2";color:var(--ink);cursor:pointer}
+.ans b{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;background:#ffe97a;border:3px solid var(--ink);margin-right:8px;font-family:Silkscreen}
+.ans.ok{background:#9be37d}.ans.no{background:#ffb3b3;animation:sh .3s steps(4)}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+textarea{width:100%;min-height:70px;border:4px solid var(--ink);padding:8px;font:500 16px "Baloo 2";background:#fff;color:var(--ink)}
+.desk{position:relative;height:190px;overflow:hidden;display:flex;justify-content:center}
+.desk .mama{position:absolute;top:0}.table{position:absolute;bottom:0;left:0;right:0;height:46px;background:#c98a4b;border:4px solid var(--ink);box-shadow:inset 0 6px 0 #e3a965}
+.desk .nb{position:absolute;bottom:30px;z-index:2}
+</style></head><body class="">
+<div id="kit"></div>
+<div id="hud"><button data-a="go" data-g="menu" id="hm" hidden>MENU</button><button data-a="set">SOUND</button></div>
+<div id="set" hidden></div>
+<div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);
+const PAL={k:'#3a2218',w:'#fff',r:'#e8453c',R:'#ff9a8a',g:'#3fa35c',G:'#9be37d',y:'#ffd23f',Y:'#fff3a0',o:'#ffb21f',d:'#e08a00',n:'#8a5a1a',N:'#c98a4b',p:'#ff8fb5',P:'#ffc9dc',b:'#5f9fe0',B:'#bfe3ff',v:'#9a5fd1',s:'#ffdcc0',h:'#a0522d',c:'#ff9bb5'};
+const S={};
+const D0=(n,s)=>S[n]=s.split('/');
+D0('strawberry','...gggg.../..krrrrk../.krRrrrrk./.krrrRrrk./.krRrrrrk./..krrrrk../..krRrrk../...krrk.../....kk....');
+D0('apple','....nG..../..kkkkkk../.krrrrrrk./krRrrrrrrk/krRrrrrrrk/krrrrrrrrk/.krrrrrrk./..krrrrk../...kkkk...');
+D0('banana','......kk../.....kyyk./....kyYyk./...kyyyyk./..kyyYyyk./.kyyyyyk../.kyyyyk.../..kkkk....');
+D0('grapes','...gnn..../..kvvkvvk./.kvPvkvPvk/.kvvvkvvvk/..kvPvkvk./..kvvvvvk./...kvPvk../....kvk.../.....k....');
+D0('cherry','....gg..../...g..g.../..g....g../.krrk.krrk/krRrrkrRrk/krrrrkrrrk/.kkkk.kkkk');
+D0('choco','.kkkkkkkk./.knNnNnNk./.kNnNnNnk./.knNnNnNk./.kNnNnNnk./.kkkkkkkk.');
+D0('cake','....rr..../...rRrk.../..kkkkkkk./.kPPPPPPPk/.kwwwwwwwk/.kpppppppk/.kwwwwwwwk/.kpppppppk/.kkkkkkkkk');
+D0('drink','.....kr.../....kr..../..kkkkkk../..kBBBBk../..kBwBBk../..kyyyyk../..kyyyyk../..kyyyyk../...kkkk...');
+D0('star','....yy..../...yYYy.../yyyyYYyyyy/.yyyYYyyy./..yyyyyy../..yyyyyy../.yyy..yyy./.yy....yy.');
+D0('heart','..rr..rr../.rRrrrrrr./.rRrrrrrr./..rrrrrr../...rrrr.../....rr....');
+D0('trophy','..kkkkkk../kkyyYyyykk/k.kyYyyk.k/.kkyyyykk./...kyyk.../....yy..../...kyyk.../..kyyyyk../..kkkkkk..');
+D0('book','kkkkkkkkkk/krrrrrrrrk/krwwwwwwrk/krwkkkkwrk/krwwwwwwrk/krwkkkwwrk/krwwwwwwrk/krrrrrrrrk/kkkkkkkkkk');
+D0('arm','.kssk./kssssk/kssssk/.kssk./.kwwk./.kwwk./.kwwk./.kwwk.');
+const TP=['strawberry','choco','cherry','banana'],TPN=['Stroberi','Cokelat','Ceri','Pisang'],FR=['apple','banana','grapes','strawberry'],FRN=['Apel','Pisang','Anggur','Stroberi'];
+function spr(n,z=4,cls=''){const g=typeof n=='string'?S[n]:n,w=g[0].length;let o='';g.forEach((r,y)=>{for(let x=0;x<w;){const c=r[x];if(!c||c=='.'){x++;continue}let e=x;while(r[e]==c)e++;o+=`<rect x="${x}" y="${y}" width="${e-x}" height="1" fill="${PAL[c]}"/>`;x=e}});return `<svg class="sp ${cls}" viewBox="0 0 ${w} ${g.length}" width="${w*z}" height="${g.length*z}" shape-rendering="crispEdges">${o}</svg>`}
+const rp=(c,n)=>c.repeat(n),MR=['......kkkkkkkk......','....kkppppppppkk....','..kppwpppppwppppk...','.k'+'pppppwpppppppppp'+'k.','.k'+'pppwpppppppwpppp'+'k.','.kk'+rp('h',14)+'kk.','.khh'+rp('s',12)+'hhk.','.khhskksssssskkshhk.','.khhskwsssssskwshhk.','.khhc'+rp('s',10)+'chhk.','','..kkhh'+rp('s',8)+'hhkk..','....'+rp('k',12)+'....','...k'+rp('w',12)+'k...','..kwwwoooooooowwwk..','.kwwk'+rp('o',10)+'kwwk.','.kssk'+'oodddddd'+'oo'+'kssk.','...k'+rp('o',12)+'k...','...k'+rp('o',12)+'k...','...k'+rp('o',12)+'k...','...'+rp('k',14)+'...','.....kssk..kssk.....','.....kssk..kssk.....','....kbbbk..kbbbk....','....kbbbbk.kbbbbk...','....kkkkkk.kkkkkk...'];
+function mama(e='n',z=6,x=''){const g=[...MR],h=e=='h'||e=='p';if(h){g[7]='.khh'+rp('s',12)+'hhk.';g[8]='.khhskksssssskkshhk.'}g[10]='.khh'+'ssss'+({h:'krrk',p:'krrk',s:'krrk',o:'skks'}[e]||'kssk')+'ssss'+'hhk.';return `<div class="mama ${x}" style="--z:${z}">${spr(g,z)}${x.includes('wave')?`<span class="wv">${spr('arm',z)}</span>`:''}</div>`}
+function kitchen(){const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;let o=R(0,0,160,100,'#cfeefb');for(let i=0;i<40;i++)for(let j=0;j<5;j++)if((i+j)%2==0)o+=R(i*4,46+j*4,4,4,'#eaf9ff');
+o+=R(118,6,36,34,'#8b5a2b')+R(120,8,32,30,'#9fe0ff')+R(134,8,2,30,'#8b5a2b')+R(120,22,32,2,'#8b5a2b')+R(124,28,10,10,'#5fb85f')+R(112,4,10,42,'#ffb3cf')+R(152,4,8,42,'#ffb3cf')+R(4,4,36,34,'#ffe27a')+R(4,4,36,2,'#fff')+R(35,26,4,4,'#9a5fd1')+R(44,4,28,34,'#9be37d')+R(44,4,28,2,'#fff')+R(66,26,4,4,'#9a5fd1')+R(78,0,28,5,'#ff9fc0')+R(82,5,20,7,'#ff7aa2')+R(80,30,34,2,'#8a5a1a')+R(86,22,10,8,'#e8453c')+R(96,24,4,2,'#e8453c')+R(104,18,6,12,'#3fa35c')+R(104,26,6,4,'#ffd23f')+R(0,62,160,5,'#f3e3c8')+R(80,58,26,4,'#6aa7d8')+R(84,54,14,4,'#555');
+['#b8f0c0','#ffe27a','#bfe3ff','#ffc2d6'].forEach((c,i)=>o+=R(i*40,67,40,33,c)+R(i*40,67,1,33,'#fff')+R(i*40+13,80,14,3,'#9a5fd1'));return `<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">${o}</svg>`}
+$('#kit').innerHTML=kitchen();
+/* AUDIO */
+const st={m:1,s:1,v:1,vol:.7};let ac,M,MG,SG,mi=null,ms=0,on=0;
+function A(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();M=ac.createGain();MG=ac.createGain();SG=ac.createGain();MG.connect(M);SG.connect(M);M.connect(ac.destination);vol()}catch(e){}}if(ac&&ac.state=='suspended')ac.resume();return ac}
+function vol(){if(!ac)return;M.gain.value=st.vol;MG.gain.value=st.m?.25:0;SG.gain.value=st.s?.7:0}
+function t(f,d,ty,v,at,dest){if(!A())return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(at||0);o.type=ty||'square';o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(v||.2,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(dest||SG);o.start(s);o.stop(s+d+.02)}
+const F={click:()=>{t(880,.07);t(1320,.07,'square',.15,.06)},menu:()=>[392,523,659,784].forEach((f,i)=>t(f,.1,'square',.15,i*.07)),pop:()=>t(520,.1,'sine',.3),ok:()=>[523,659,784,1047].forEach((f,i)=>t(f,.14,'square',.18,i*.09)),no:()=>{t(330,.18,'sawtooth',.12);t(247,.3,'sawtooth',.12,.15)},star:()=>[1568,2093,2637,3136].forEach((f,i)=>t(f,.12,'triangle',.18,i*.06)),win:()=>[523,523,523,659,587,659,784,1047].forEach((f,i)=>t(f,.18,'square',.17,i*.13))};
+const sfx=n=>{if(st.s)F[n]()};
+const m2f=n=>440*Math.pow(2,(n-69)/12),MEL=[72,76,79,76,74,77,81,77,72,76,79,84,83,79,76,74],BAS=[48,0,55,0,53,0,57,0,48,0,55,0,55,0,43,0];
+function music(x){clearInterval(mi);mi=null;if(x&&A())mi=setInterval(()=>{const i=ms++%16;if(MEL[i])t(m2f(MEL[i]),.2,'square',.1,0,MG);if(BAS[i])t(m2f(BAS[i]),.28,'triangle',.2,0,MG)},230)}
+function say(x){if(!st.v)return;try{const u=new SpeechSynthesisUtterance(x),vs=speechSynthesis.getVoices(),v=vs.find(v=>/^en/i.test(v.lang)&&/female|samantha|zira|karen|susan|victoria|aria|google us/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.lang='en-US';u.pitch=1.9;u.rate=1.1;u.volume=st.vol;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){[800,1000,1200].forEach((f,i)=>t(f,.08,'square',.12,i*.08))}}
+function stop(){music(0);try{speechSynthesis.cancel()}catch(e){}}
+document.addEventListener('visibilitychange',()=>document.hidden?stop():(on&&st.m&&music(1)));addEventListener('pagehide',stop);
+function setH(){$('#set').innerHTML=[['m','MUSIC'],['s','SFX'],['v','VOICE']].map(([k,l])=>`<button class="${st[k]?'':'off'}" data-a="tog" data-k="${k}">${l}: ${st[k]?'ON':'OFF'}</button>`).join('')+`<label class="sl">VOLUME<input type="range" min="0" max="1" step=".05" value="${st.vol}" id="vl"></label>`;$('#vl').oninput=e=>{st.vol=+e.target.value;vol()}}
+/* APP */
+const show=h=>$('#app').innerHTML=h,row=(a,z=5)=>`<div class="row">${a.map(n=>spr(n,z)).join('')}</div>`,tk=(e,x,z=6)=>`<div class="tk">${mama(e,z,'idle')}<div class="bub">${x}</div></div>`,back=`<button class="btn" style="--c:#5f9fe0" data-a="go" data-g="menu">BACK TO MENU</button>`;
+function burst(){for(let i=0;i<14;i++){const d=document.createElement('div');d.className='bst';d.style.cssText=`left:${10+Math.random()*80}%;top:${35+Math.random()*30}%;animation-delay:${Math.random()*.3}s`;d.innerHTML=spr('star',3);document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}}
+const stars=n=>[0,1,2].map(i=>`<span style="opacity:${i<n?1:.25}">${spr('star',6)}</span>`).join('');
+let LP=0,Dm={},Z={};
+const R={
+start(){show(`<div class="logo">COOKING MAMA<small>MATH KITCHEN</small></div><p class="tag">“Let’s Cook Some Math!”</p><p class="sub sl">A Fun Journey to Learn Permutation &amp; Combination!</p><div class="stage"><span class="fl" style="position:absolute;left:2%;bottom:20px">${spr('cake',6)}</span><span class="fl" style="position:absolute;left:22%;bottom:110px;animation-delay:.4s">${spr('strawberry',5)}</span><span class="fl" style="position:absolute;right:4%;bottom:30px;animation-delay:.8s">${spr('apple',6)}</span><i class="tw" style="left:30%;top:10px">${spr('star',3)}</i><i class="tw" style="right:25%;top:30px;animation-delay:.5s">${spr('star',4)}</i><div data-a="hi" style="cursor:pointer">${mama('h',9,'wave idle')}</div></div><button class="btn" data-a="begin">START COOKING</button>`)},
+menu(){show(`<div class="banner">MAIN MENU</div>${[['LEARNING OBJECTIVES','book','heart','#f4838b','goals'],['LET’S LEARN!','book','strawberry','#74bdf0','learn'],['LET’S PRACTICE!','cake','cake','#e9cf4a','quiz'],['REFLECTION','trophy','star','#5fcf6a','refl']].map(([l,a,b,c,g])=>`<button class="bar" style="--c:${c}" data-a="go" data-g="${g}">${spr(a,5)}<span>${l}</span>${spr(b,5)}</button>`).join('')}${tk('n','Pilih menu untuk mulai memasak!',5)}`)},
+goals(){show(`<h2>TODAY’S LEARNING GOALS!</h2><div class="stage" style="min-height:150px">${mama('n',6,'idle')}<span style="position:absolute;margin-left:30px;bottom:34px" class="fl">${spr('book',4)}</span></div>${['Memahami pengertian kombinasi dan permutasi.','Membedakan konsep kombinasi dan permutasi.','Memahami rumus kombinasi dan permutasi.','Menyelesaikan permasalahan sederhana menggunakan konsep kombinasi dan permutasi.'].map(x=>`<button class="goal" data-a="chk"><span class="cb"></span>${x}</button>`).join('')}${back}`)},
+learn(p=0){LP=p;Dm={sel:[],found:new Set()};const on_=i=>(p<3?i==0:p<6?i==3:i==6)?'on':'';show(`<div class="tabs">${[['RECIPE 01',0],['RECIPE 02',3],['VS',6]].map(([l,i])=>`<button class="tab ${on_(i)}" data-a="page" data-p="${i}">${l}</button>`).join('')}</div><div class="rc">${PG[p]()}</div>${tk(['n','n','h','n','n','h','h'][p],MB[p],5)}<div class="nav">${p?`<button class="btn" style="--c:#e9a317" data-a="page" data-p="${p-1}">PREVIOUS</button>`:''}${p<6?`<button class="btn" data-a="page" data-p="${p+1}">NEXT</button>`:''}</div>${back}`);if(p==2||p==5)demo()},
+quiz(){Z={i:0,sc:0,ok:0,lock:0};show(`<h2>LET’S TEST YOUR SKILLS!</h2><p class="sub">“Can you become a Math Kitchen Master?”</p>${tk('s','Ada 5 tantangan memasak! Jawab dengan benar untuk mendapat bintang.',7)}${row(['cake','strawberry','drink'])}<button class="btn" data-a="qs">START</button>${back}`);say("Let's cook!")},
+refl(){show(`<h2>HOW WAS YOUR COOKING JOURNEY?</h2><div class="desk">${mama('n',7,'idle')}<span class="nb">${spr('book',5)}</span><div class="table"></div></div>${['Apa perbedaan kombinasi dan permutasi?','Materi mana yang paling mudah kamu pahami?','Apakah kamu sudah memahami kapan harus menggunakan kombinasi dan permutasi?'].map((q,i)=>`<div class="bub" style="margin:14px 0 6px">${i+1}. ${q}</div><textarea class="rt"></textarea>`).join('')}<p class="msg" id="rm"></p><button class="btn" style="--c:#ff7aa2" data-a="sub">SUBMIT REFLECTION</button>${back}`)},
+end(){show(`<div class="logo">CONGRATULATIONS, CHEF!</div><p class="tag">You have completed Math Kitchen!</p><p class="sub">Kamu telah menyelesaikan pembelajaran Kombinasi dan Permutasi!</p><div class="stage">${mama('p',9,'jump')}<span class="fl" style="position:absolute;right:6%;bottom:60px">${spr('trophy',9)}</span><span class="fl" style="position:absolute;left:6%;bottom:90px">${spr('star',7)}</span></div>${back}`);sfx('win');burst();say('Congratulations!')}};
+const MB=['Urutan itu penting, lho!','Hitung pelan-pelan ya, Chef!','Coba semua susunannya!','Di sini urutan tidak penting!','Hasilnya lebih sedikit, kan?','Ketuk dan lihat hasilnya!','Kamu pasti bisa membedakannya!'];
+const PG=[()=>`<h2>RECIPE 01: PERMUTASI</h2><p><b>Pengertian:</b><br>Permutasi adalah cara menyusun beberapa objek dengan memperhatikan urutan.</p><div class="fm">P(n,r) = n! / (n−r)!</div>${row(TP)}`,
+()=>`<h2>RECIPE 01: CONTOH</h2><p><b>Contoh soal:</b> Mama memiliki 4 jenis topping dan ingin menyusun 2 topping secara berurutan pada sebuah hidangan. Berapa banyak susunannya?</p><div class="fm">P(4,2) = 4!/(4−2)!<br>= 4!/2!<br>= 24/2<br>= 12 susunan.</div><p><b>Kesimpulan:</b> Terdapat 12 susunan topping yang berbeda.</p>${row(['cake','cherry'])}`,
+()=>`<h2>COBA SUSUN TOPPING!</h2><p>Ketuk 2 topping secara berurutan. Urutan A-B berbeda dengan B-A!</p><div id="demo"></div>`,
+()=>`<h2>RECIPE 02: KOMBINASI</h2><p><b>Pengertian:</b><br>Kombinasi adalah cara memilih beberapa objek tanpa memperhatikan urutan.</p><div class="fm">C(n,r) = n! / [r!(n−r)!]</div>${row(FR)}`,
+()=>`<h2>RECIPE 02: CONTOH</h2><p><b>Contoh soal:</b> Mama memiliki 4 jenis buah dan ingin memilih 2 buah untuk membuat salad. Berapa banyak pilihan yang tersedia?</p><div class="fm">C(4,2) = 4!/[2!(4−2)!]<br>= 4!/(2!2!)<br>= 24/4<br>= 6 pilihan.</div><p><b>Kesimpulan:</b> Terdapat 6 kombinasi pilihan buah yang berbeda.</p>${row(['apple','grapes'])}`,
+()=>`<h2>COBA PILIH BUAH!</h2><p>Ketuk 2 buah. Pilihan A-B sama dengan B-A!</p><div id="demo"></div>`,
+()=>`<h2>WHAT’S THE DIFFERENCE?</h2><div class="panel" style="background:#ffd9e6"><b class="px" style="font-size:11px">PERMUTATION</b><br>• Urutan diperhatikan.<br>• Digunakan untuk menyusun objek.<br>• Contoh: menentukan urutan juara lomba.${row(['trophy','star','heart'],4)}</div><div class="panel" style="background:#d9f3d0"><b class="px" style="font-size:11px">COMBINATION</b><br>• Urutan tidak diperhatikan.<br>• Digunakan untuk memilih objek.<br>• Contoh: memilih buah untuk salad.${row(['apple','grapes','strawberry'],4)}</div>`];
+function demo(){const k=LP==5,it=k?FR:TP,nm=k?FRN:TPN,n=k?6:12,s=Dm.sel,el=$('#demo');if(!el)return;el.innerHTML=`<div class="row">${it.map((x,i)=>`<button class="it ${s.includes(i)?'on':''}" data-a="pick" data-i="${i}">${spr(x,5)}${'ABCD'[i]}. ${nm[i]}</button>`).join('')}</div><div class="row">${[0,1].map(j=>`<div class="slot">${s[j]!=null?spr(it[s[j]],4):j+1}</div>`).join('')}</div><p class="msg">${Dm.m||''}</p><div class="px" style="font-size:11px;text-align:center">DITEMUKAN: ${Dm.found.size}/${n}</div>`}
+const Q=[
+{t:'FRUIT SALAD CHALLENGE',i:'Ayo pilih buah segar untuk salad!',s:['apple','banana','grapes','strawberry'],q:'Mama memiliki 6 jenis buah dan ingin memilih 3 jenis buah untuk membuat salad. Berapa banyak kombinasi buah yang dapat dipilih?',o:['10','15','20','30'],a:2,e:'C(6,3) = 6!/[3!(6−3)!] = 20.'},
+{t:'CAKE DECORATION CHALLENGE',i:'Hias kue dengan topping berurutan!',s:['cake','cherry','choco'],q:'Mama memiliki 5 jenis topping dan ingin menyusun 3 topping secara berurutan pada sebuah kue. Berapa banyak susunan yang mungkin?',o:['15','30','60','125'],a:2,e:'P(5,3) = 5!/(5−3)! = 5!/2! = 60.'},
+{t:'GUESS THE CONCEPT',i:'Tebak konsep di balik paket menu ini!',s:['drink','drink','drink'],q:'Mama ingin memilih 2 dari 5 jenis minuman untuk dimasukkan ke dalam satu paket menu. Urutan minuman tidak menjadi masalah. Konsep apakah yang digunakan?',o:['Permutasi','Kombinasi','Faktorial','Peluang'],a:1,e:'Karena urutan minuman tidak diperhatikan, maka digunakan konsep kombinasi.'},
+{t:'COOKING COMPETITION',i:'Siapa juara lomba memasak hari ini?',s:['trophy','star'],q:'Terdapat 6 peserta lomba memasak. Mama harus menentukan juara 1, juara 2, dan juara 3. Berapa banyak kemungkinan susunan pemenang?',o:['18','60','120','720'],a:2,e:'P(6,3) = 6!/(6−3)! = 6!/3! = 120.'},
+{t:'FINAL CHALLENGE',i:'Tantangan terakhir, Chef!',s:['cake','cake'],q:'Mama memiliki 4 jenis kue berbeda. Mama ingin memilih 2 jenis kue untuk disajikan kepada tamu. Jika kue A dan B dipilih, apakah hasilnya berbeda dengan memilih kue B dan A?',o:['Ya, karena urutannya berbeda.','Tidak, karena pilihan kuenya sama.','Ya, karena menggunakan permutasi.','Tidak, karena tidak ada pilihan yang benar.'],a:1,e:'Dalam kombinasi, urutan tidak diperhatikan. Jadi pilihan A dan B sama dengan pilihan B dan A.'}];
+function qn(){const q=Q[Z.i];Z.lock=0;show(`<div class="hdr"><span class="px">${Z.i+1}/5</span><div class="pg"><i style="width:${Z.i*20}%"></i></div><span class="px">${Z.sc}</span></div><h2>QUESTION ${Z.i+1} — ${q.t}</h2><div class="tk"><div id="mm">${mama('n',6,'idle')}</div><div class="bub">${q.i}</div></div><div class="panel">${row(q.s)}<p>${q.q}</p></div>${q.o.map((o,i)=>`<button class="ans" data-a="ans" data-i="${i}"><b>${'ABCD'[i]}</b>${o}</button>`).join('')}<div id="fb"></div>`);window.scrollTo(0,0)}
+function result(){const s=Z.sc,r=s>=90?[3,'PERFECT CHEF!','Luar biasa! Masakan matematikamu sempurna!']:s>=70?[2,'GREAT JOB!','Bagus sekali! Sedikit lagi sempurna!']:[1,'KEEP PRACTICING!','Ayo berlatih lagi, Mama percaya padamu!'];show(`<h2>HASIL MEMASAK</h2><div class="stage" style="min-height:190px">${mama(s>=70?'p':'o',8,'jump')}<span class="fl" style="position:absolute;right:6%;bottom:40px">${spr('trophy',8)}</span></div><div class="panel" style="text-align:center"><div class="stars row">${stars(r[0])}</div><div class="px" style="font-size:14px;line-height:1.8">${r[1]}</div><p class="px" style="font-size:12px;line-height:2">SKOR: ${s}/100<br>BENAR: ${Z.ok} &nbsp; SALAH: ${5-Z.ok}</p><p>${r[2]}</p></div><button class="btn" style="--c:#e9a317" data-a="qs">PLAY AGAIN</button>${back}`);sfx('win');burst();say(s>=70?'Congratulations!':'Try again!')}
+const AC={
+begin(){A();on=1;music(st.m);sfx('menu');say("Let's cook!");go('menu')},hi(){say('Hello!');sfx('pop')},
+go(b){sfx('menu');go(b.dataset.g)},set(){const e=$('#set');e.hidden=!e.hidden;setH()},
+tog(b){const k=b.dataset.k;st[k]=st[k]?0:1;if(k=='m')music(st.m&&on);vol();if(k=='v'&&!st.v)try{speechSynthesis.cancel()}catch(e){}setH()},
+chk(b){b.classList.toggle('on');if(b.classList.contains('on')){sfx('star');if(document.querySelectorAll('.goal.on').length==4){say('Great job!');burst()}}else sfx('pop')},
+page(b){sfx('pop');R.learn(+b.dataset.p)},
+pick(b){const k=LP==5,i=+b.dataset.i;if(Dm.sel.length==2)Dm.sel=[];if(Dm.sel.includes(i))return;Dm.sel.push(i);if(Dm.sel.length==2){const[x,y]=Dm.sel,L='ABCD',key=k?[x,y].sort().join():Dm.sel.join(),nw=!Dm.found.has(key);Dm.found.add(key);Dm.m=k?`Pilihan ${L[x]}-${L[y]} sama dengan ${L[y]}-${L[x]}: hanya dihitung 1 kombinasi!`:`Urutan ${L[x]}-${L[y]} berbeda dengan ${L[y]}-${L[x]}: keduanya dihitung terpisah!`;if(!nw)Dm.m+=' (Sudah pernah ditemukan.)';sfx(nw?'star':'pop');if(Dm.found.size==(k?6:12)){Dm.m='Hebat! Semua susunan sudah ketemu!';say('Great job!');burst()}}else{Dm.m='Pilih satu lagi...';sfx('pop')}demo()},
+qs(){Z={i:0,sc:0,ok:0,lock:0};qn()},
+ans(b){if(Z.lock)return;Z.lock=1;const q=Q[Z.i],i=+b.dataset.i,ok=i==q.a,bs=document.querySelectorAll('.ans'),w=['Wonderful!','Perfect!','Very good!','Great job!','Perfect!'][Z.i];bs[q.a].classList.add('ok');if(!ok)b.classList.add('no');bs.forEach(x=>x.disabled=true);
+if(ok){Z.sc+=20;Z.ok++;sfx('ok');setTimeout(()=>sfx('star'),500);burst();say(w)}else{sfx('no');say('Try again!')}
+$('#mm').innerHTML=mama(ok?'h':'o',6,'jump');$('#fb').innerHTML=`<div class="panel"><b class="px" style="font-size:11px;line-height:1.8">${ok?w.toUpperCase():'OOPS! TRY AGAIN!'}</b><p>${ok?'':'Jawaban benar: '+'ABCD'[q.a]+'. '}${q.e}</p></div><button class="btn" data-a="nq">${Z.i<4?'NEXT QUESTION':'LIHAT HASIL'}</button>`;$('#fb').scrollIntoView({behavior:'smooth',block:'end'})},
+nq(){if(Z.i<4){Z.i++;qn()}else result()},
+sub(){if([...document.querySelectorAll('.rt')].some(x=>!x.value.trim())){sfx('no');$('#rm').textContent='Isi ketiga jawabanmu dulu ya, Chef!';return}go('end')}};
+function go(n,p){document.body.className=n=='menu'?'mn':'';$('#hm').hidden=n=='start';R[n](p);window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(!['ans','begin','go','pick','page','chk','qs','nq','sub','hi'].includes(a))sfx('click');else if(a=='ans'||a=='qs'||a=='nq'||a=='sub')sfx('click');AC[a]&&AC[a](b)});
+go('start');
+</script></body></html>
